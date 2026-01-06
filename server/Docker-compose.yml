@@ -1,0 +1,12 @@
+version: "3.9"
+
+services:
+  chatbot-server:
+    build: .
+    container_name: chatbot_server
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    depends_on:
+      - redis
+    command: ["node", "server.js"]
